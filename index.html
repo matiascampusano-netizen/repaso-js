@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineLog — Gestor de Películas</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ═══════════════════════════════════════════════
+       CABECERA
+  ═══════════════════════════════════════════════ -->
+    <header class="header">
+      <div class="header__inner">
+        <div class="header__brand">
+          <span class="header__logo">🎬</span>
+          <h1 class="header__title">CineLog</h1>
+        </div>
+        <p class="header__subtitle">Tu gestor personal de películas</p>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════
+       CONTROLES  (Sprint 5 y 6)
+  ═══════════════════════════════════════════════ -->
+    <section class="controls">
+      <div class="controls__inner">
+        <!-- Filtro por género -->
+        <div class="control-group">
+          <label class="control-label" for="filtro-genero"
+            >Filtrar por género</label
+          >
+          <input
+            id="filtro-genero"
+            class="control-input"
+            type="text"
+            placeholder="Ej: sci-fi, thriller…"
+          />
+        </div>
+
+        <!-- Botón ordenar -->
+        <button id="btn-ordenar" class="btn btn--primary">
+          Ordenar por puntuación ↓
+        </button>
+
+        <!-- Contador de resultados -->
+        <span id="contador" class="badge-count">0 películas</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+       CONTENIDO PRINCIPAL
+  ═══════════════════════════════════════════════ -->
+    <main class="main">
+      <!-- Lista de tarjetas (Sprint 6: renderLista la rellena aquí) -->
+      <div id="lista" class="lista">
+        <!-- Las tarjetas se insertan aquí desde JS -->
+      </div>
+
+      <!-- Mensaje vacío (se muestra cuando no hay resultados) -->
+      <div id="sin-resultados" class="sin-resultados hidden">
+        <span class="sin-resultados__icon">🔍</span>
+        <p class="sin-resultados__texto">Sin resultados para ese género.</p>
+      </div>
+
+      <!-- Panel de detalle (Sprint 7: mostrarDetalle lo rellena aquí) -->
+      <aside id="detalle" class="detalle hidden">
+        <button
+          id="btn-cerrar-detalle"
+          class="detalle__cerrar"
+          title="Cerrar (Esc)"
+        >
+          ✕
+        </button>
+        <!-- El contenido se clona desde #tpl-detalle -->
+      </aside>
+    </main>
+
+    <!-- ═══════════════════════════════════════════════
+       TEMPLATES  ─  NO se renderizan en el DOM
+       Los clonas con: tpl.content.cloneNode(true)
+  ═══════════════════════════════════════════════ -->
+
+    <!--
+    TEMPLATE: Tarjeta de película
+    Sprint 6 → usar en renderLista()
+    Acceso:  document.getElementById('tpl-tarjeta')
+  -->
+    <template id="tpl-tarjeta">
+      <article class="tarjeta">
+        <div class="tarjeta__header">
+          <h2 class="tarjeta__titulo"></h2>
+          <!-- p.titulo  -->
+          <span class="tarjeta__año"></span>
+          <!-- p.año     -->
+        </div>
+        <div class="tarjeta__body">
+          <span class="tarjeta__genero badge"></span>
+          <!-- p.genero  -->
+          <span class="tarjeta__puntuacion">
+            ⭐ <strong class="tarjeta__score"></strong>
+            <!-- p.puntuacion -->
+          </span>
+        </div>
+      </article>
+    </template>
+
+    <!--
+    TEMPLATE: Panel de detalle
+    Sprint 7 → usar en mostrarDetalle()
+    Acceso:  document.getElementById('tpl-detalle')
+  -->
+    <template id="tpl-detalle">
+      <div class="detalle__contenido">
+        <h2 class="detalle__titulo"></h2>
+        <!-- p.titulo     -->
+        <p class="detalle__meta">
+          <span class="detalle__año"></span>
+          <!-- p.año        -->
+          &nbsp;·&nbsp;
+          <span class="detalle__genero badge"></span>
+          <!-- p.genero     -->
+        </p>
+        <div class="detalle__puntuacion">
+          ⭐ <strong class="detalle__score"></strong>
+          <!-- p.puntuacion -->
+        </div>
+      </div>
+    </template>
+
+    <script src="index.js"></script>
+  </body>
+</html>
